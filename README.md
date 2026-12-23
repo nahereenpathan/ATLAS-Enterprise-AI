@@ -1,8 +1,5 @@
 # ATLAS-Enterprise-AI
 
-
-# ATLAS-Enterprise-AI
-
 python -m venv venv
 
 # Windows
