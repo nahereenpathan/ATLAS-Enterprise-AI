@@ -2,12 +2,12 @@ import json
 from contextlib import contextmanager
 import psycopg
 from psycopg.rows import dict_row
-from app.config import settings
+from app.config import get_settings
 
 @contextmanager
 def connection():
     # Neon provides a PostgreSQL connection URL. Set it as DATABASE_URL in .env.
-    url = settings().database_url
+    url = get_settings().database_url
     if not url:
         raise RuntimeError("DATABASE_URL is missing from .env")
     with psycopg.connect(url, row_factory=dict_row, connect_timeout=10) as conn:

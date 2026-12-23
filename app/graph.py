@@ -3,7 +3,7 @@ from typing import TypedDict,Any
 from langgraph.graph import StateGraph,START,END
 from app.gemini import embed,answer
 from app.vector import search
-from app.config import settings
+from app.config import get_settings
 from app.guardrails import check_input,check_output
 
 
@@ -28,7 +28,7 @@ def retrieve(s):
     prior_questions=[m['content'] for m in s.get('history',[]) if m['role']=='user']
     query=(prior_questions[-1]+'\nFollow-up: '+s['question']) if prior_questions else s['question']
     hits=search(p.tenant,embed(query),p.groups,p.subject)
-    hits=[h for h in hits if h['score']>=settings().min_relevance]
+    hits=[h for h in hits if h['score']>=get_settings().min_relevance]
     sources=[{'index':i+1,'document_id':h['metadata'].get('document_id',''),'title':h['metadata'].get('title',''), 'page':h['metadata'].get('page',1)} for i,h in enumerate(hits)]
     return {'passages':hits,'sources':sources}
 

@@ -1,2 +1,2 @@
-from app.config import Settings 
-print(Settings().gemini_chat_model)  
+from app.config import get_settings 
+print(get_settings().gemini_chat_model)  

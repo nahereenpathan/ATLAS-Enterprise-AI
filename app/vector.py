@@ -3,7 +3,7 @@ import logging
 import time
 from functools import lru_cache
 from pinecone import Pinecone, ServerlessSpec
-from app.config import settings
+from app.config import get_settings
 
 
 log = logging.getLogger(__name__)
@@ -12,7 +12,7 @@ log = logging.getLogger(__name__)
 @lru_cache(maxsize=1)
 def index():
     """Return an initialized Pinecone index. Safe for repeated requests in one process."""
-    s = settings()
+    s = get_settings()
     if not s.pinecone_api_key:
         raise RuntimeError("PINECONE_API_KEY is missing from .env")
     if not s.pinecone_index_name:
